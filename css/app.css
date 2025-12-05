@@ -1,0 +1,475 @@
+/* Fonte padrão */
+@font-face {
+  font-family: "Siegra";
+  src: url("./fonts/Siegra.woff2") format("woff2"),
+    url("./fonts/Siegra.woff") format("woff");
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "HurmeGeometricBlackOblique";
+  src: url("./fonts/HurmeGeometricBlackOblique.woff2") format("woff2"),
+    url("./fonts/HurmeGeometricBlackOblique.woff") format("woff");
+  font-weight: normal;
+  font-style: normal;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "HurmeGeometricBlackOblique", sans-serif;
+  overflow: hidden;
+}
+
+.fullscreen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+  display: none;
+  z-index: 10;
+}
+
+video {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+.fullscreen.show {
+  display: flex !important;
+}
+
+.hide {
+  display: none !important;
+}
+
+#video-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #000;
+  z-index: 10;
+  transition: 3s ease;
+}
+
+#video-container.hide {
+  z-index: 0;
+}
+
+#rain-container,
+#no-rain-container {
+  z-index: 5;
+}
+
+#rain-container {
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background-color: #008f39;
+  padding: 10px;
+  box-sizing: border-box;
+  position: relative;
+  overflow: hidden;
+}
+
+#rain-container .background-image {
+  position: absolute;
+  top: 0;
+  left: 15rem;
+  width: 100%;
+  height: 100%;
+  background-image: url("../images/lines.svg");
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+#rain-container .main-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 990px;
+}
+
+#rain-container .title-outside {
+  font-size: 2rem;
+  font-weight: bold;
+  letter-spacing: 1rem;
+  text-transform: uppercase;
+  color: white;
+  text-align: center;
+}
+
+#rain-container .container {
+  text-align: center;
+  color: white;
+  border: 2px solid white;
+  border-radius: 10px;
+  background-color: #008f39;
+  width: 100%;
+  position: relative;
+  padding: 0;
+  height: 591px;
+}
+
+#rain-container .subtitle {
+  font-size: 16px;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 6px;
+  position: relative;
+  margin-top: 10px;
+}
+
+#rain-container .subtitle::after {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 2px;
+  background-color: white;
+  position: absolute;
+  bottom: -10px;
+}
+
+#rain-container .image-container {
+  position: relative;
+}
+
+#rain-container .play-button {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 80px;
+  height: 80px;
+  cursor: pointer;
+}
+
+#rain-container .play-button img {
+  width: 100%;
+  height: 100%;
+  transition: transform 0.3s ease;
+}
+
+#rain-container .play-button:hover img {
+  transform: scale(1.1);
+}
+
+#no-rain-container {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 35, 24, 1) 0%,
+    rgba(255, 3, 23, 1) 100%
+  );
+  background-size: cover;
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+#no-rain-container .container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 70%;
+  height: auto;
+}
+
+#no-rain-container .title {
+  font-size: 2rem;
+  letter-spacing: 1.58rem;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.weather-info {
+  width: 100%;
+  height: 250px;
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  border-radius: 10px;
+  position: relative;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+}
+
+.weather-info::before {
+  content: "";
+  position: absolute;
+  top: 20%;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: rgba(255, 255, 255, 0.5);
+  transform: translateY(-50%);
+}
+
+.weather-info .sub-title {
+  font-size: 1.3rem;
+  letter-spacing: 1rem;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.weather-info-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+}
+
+.day-of-week img {
+  width: 100%;
+  height: auto;
+}
+
+.temperature-content {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  width: 40%;
+}
+
+.weather-info .temperature {
+  font-size: 4rem;
+  letter-spacing: 0.5rem;
+  font-family: "Siegra", sans-serif;
+}
+
+.full-width-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-bottom-left-radius: 10px;
+  border-bottom-right-radius: 10px;
+}
+
+@media (max-width: 1440px) {
+  #rain-container .main-container {
+    max-width: 1000px;
+  }
+
+  #rain-container .container {
+    height: 597px;
+  }
+
+  .day-of-week img {
+    width: 90%;
+  }
+
+  .temperature-content {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    width: 70%;
+}
+}
+
+@media (max-width: 1024px) {
+  #rain-button {
+    cursor: pointer;
+    width: 90%;
+  }
+
+  #no-rain-container .title {
+    font-size: 1rem;
+    letter-spacing: 0.88rem;
+    text-transform: uppercase;
+    text-align: center;
+  }
+
+  .weather-info {
+    height: 150px;
+  }
+
+  .weather-info .sub-title {
+    font-size: 0.8rem;
+    letter-spacing: 0.6rem;
+    text-transform: uppercase;
+    text-align: center;
+  }
+
+  .day-of-week img {
+    width: 70%;
+    height: auto;
+  }
+
+  .temperature-content {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    width: 50%;
+  }
+
+  .temperature-content img {
+    width: 25%;
+  }
+
+  .weather-info .temperature {
+    font-size: 2rem;
+    letter-spacing: 0.5rem;
+    font-family: "Siegra", sans-serif;
+  }
+}
+
+@media (max-width: 768px) {
+  #rain-container span {
+    font-family: "HurmeGeometricBlackOblique", sans-serif;
+    font-size: 1rem;
+    width: 85%;
+    text-align: start;
+    letter-spacing: 1rem;
+    position: relative;
+    top: 20px;
+  }
+
+  #rain-container .container {
+    height: 457px;
+  }
+
+  #no-rain-container .title {
+    font-size: 1rem;
+    letter-spacing: 0.5rem;
+    text-transform: uppercase;
+    text-align: center;
+  }
+
+  .weather-info {
+    height: 100px;
+  }
+
+  .day-of-week img {
+    width: 70%;
+    height: auto;
+  }
+
+  .weather-info .sub-title {
+    font-size: 0.8rem;
+    letter-spacing: 0.2rem;
+    text-transform: uppercase;
+    text-align: center;
+  }
+
+  .temperature-content {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    width: 60%;
+  }
+
+  .temperature-content img {
+    width: 25%;
+  }
+
+  .weather-info .temperature {
+    font-size: 1.7rem;
+    letter-spacing: 0.5rem;
+    font-family: "Siegra", sans-serif;
+  }
+}
+
+@media (max-width: 480px) {
+  #rain-container span {
+    font-family: "HurmeGeometricBlackOblique", sans-serif;
+    font-size: 0.6rem;
+    width: 85%;
+    text-align: start;
+    letter-spacing: 0.6rem;
+    position: relative;
+    top: 10px;
+  }
+
+  #rain-container .background-image {
+    left: 5rem;
+    background-image: url("../images/lines_mobile.svg");
+    z-index: -1;
+  }
+
+  #rain-container .container {
+    height: 319px;
+  }
+
+  #no-rain-container .container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 90%;
+    height: auto;
+  }
+
+  #no-rain-container .title {
+    font-size: 1rem;
+    letter-spacing: 0.16rem;
+    text-transform: uppercase;
+    text-align: center;
+  }
+
+  .weather-info {
+    height: 95px;
+  }
+
+  .weather-info-content {
+    padding: 1rem 1rem;
+  }
+
+  .weather-info .sub-title {
+    font-size: 0.8rem;
+    letter-spacing: 0.2rem;
+    text-transform: uppercase;
+    text-align: center;
+  }
+
+  .day-of-week img {
+    width: 70%;
+    height: auto;
+  }
+
+  .temperature-content {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    width: 80%;
+  }
+
+  .temperature-content img {
+    width: 25%;
+  }
+
+  .weather-info .temperature {
+    font-size: 1.5rem;
+    letter-spacing: 0.2rem;
+    font-family: "Siegra", sans-serif;
+  }
+}
+
+@media (max-width: 430px) {
+  #rain-container .container {
+    height: 265px;
+  }
+
+  #rain-container .title-outside {
+    font-size: 1rem;
+  }
+
+  #rain-container .subtitle {
+    font-size: 12px;
+  }
+}

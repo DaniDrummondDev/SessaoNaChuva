@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Senna</title>
+    <link
+      rel="preload"
+      href="./css/fonts/Siegra.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="./css/fonts/HurmeGeometricBlackOblique.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="./css/app.css" />
+    <!-- Google Tag Manager -->
+    <script>
+      (function (w, d, s, l, i) {
+        w[l] = w[l] || [];
+        w[l].push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+        var f = d.getElementsByTagName(s)[0],
+          j = d.createElement(s),
+          dl = l != "dataLayer" ? "&l=" + l : "";
+        j.async = true;
+        j.src = "https://www.googletagmanager.com/gtm.js?id=" + i + dl;
+        f.parentNode.insertBefore(j, f);
+      })(window, document, "script", "dataLayer", "GTM-TFGXF2B8");
+    </script>
+    <!-- End Google Tag Manager -->
+  </head>
+  <body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript
+      ><iframe
+        src="https://www.googletagmanager.com/ns.html?id=GTM-TFGXF2B8"
+        height="0"
+        width="0"
+        style="display: none; visibility: hidden"
+      ></iframe
+    ></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+    <!-- Div para o vídeo -->
+    <div id="video-container" class="fullscreen show">
+      <video
+        id="video-player"
+        autoplay
+        muted
+        playsinlin
+        poster="./images//video-poster.png"
+      >
+        <source id="desktop-video" src="./videos/desk.mp4" type="video/mp4" />
+        <source id="mobile-video" src="./videos/mobile.mp4" type="video/mp4" />
+      </video>
+    </div>
+
+    <!-- Div chovendo -->
+    <div id="rain-container" class="hide">
+      <div class="background-image"></div>
+      <div class="main-container">
+        <div class="title-outside">Caiu a chuva!</div>
+        <div class="container">
+          <div class="container-inner">
+            <div class="subtitle">
+              Sinal livre para assistir "Senna por Ayrton"
+            </div>
+            <div class="image-container">
+              <img
+                src="images/senna-poster.jpg"
+                alt="Senna por Ayrton"
+                class="full-width-image"
+              />
+              <div class="play-button">
+                <a
+                  id="rain-link"
+                  href="https://globoplay.globo.com/senna-por-ayrton/t/msyb6jQ5MY/?utm_source=SennaMovida&utm_medium=landingpage&utm_campaign=sessaonachuva"
+                  style="cursor: pointer"
+                >
+                  <img src="images/play-button.svg" alt="Play Button" />
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Div não chovendo -->
+    <div id="no-rain-container" class="fullscreen hide">
+      <div class="container">
+        <span class="title">Volte quando estiver chovendo</span>
+        <div class="weather-info">
+          <span class="sub-title">Previsão de chuva</span>
+          <div class="weather-info-content">
+            <div class="day-of-week"></div>
+            <div class="temperature-content">
+              <img id="icon" src="./images/clound.svg" alt="Ícone de nuvem" />
+              <div class="temperature"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="./script/app.js"></script>
+  </body>
+</html>
